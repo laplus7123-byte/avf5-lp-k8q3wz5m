@@ -363,18 +363,50 @@ main {
 
 /* ---------- PRIZE ---------- */
 .prize .wrap { padding-bottom: 140px; }
-.prize__main { grid-column: 2 / -1; margin: 0; }
-.prize__ja {
-  font-weight: 700; font-size: clamp(56px, 9vw, 140px);
-  line-height: 1.1; letter-spacing: .12em; color: var(--gold);
+.prize__ranks {
+  grid-column: 2 / -2; margin: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
 }
-.prize__side { grid-column: 2 / 8; margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 1px solid var(--line); padding-top: 28px; }
+.prize__rank {
+  padding: 36px 28px 40px; min-width: 0;
+}
+.prize__rank + .prize__rank { border-left: 1px solid var(--line); }
+.prize__rank dt {
+  font-weight: 700; font-size: 14px; letter-spacing: .14em; color: var(--gold);
+}
+.prize__rank dd { margin: 12px 0 0; }
+.prize__rank dd strong {
+  font-family: var(--en); font-weight: 700;
+  font-size: clamp(40px, 5.2vw, 64px); line-height: 1; letter-spacing: .02em;
+}
+.prize__rank dd strong span {
+  font-family: var(--ja); font-size: .38em; margin-left: 6px; letter-spacing: .08em;
+}
+.prize__extras {
+  grid-column: 2 / -2; margin: 36px 0 0;
+  display: grid; gap: 14px;
+}
+.prize__extras p {
+  color: var(--text); font-size: 15px; line-height: 1.85;
+}
+.prize__extras p b { color: var(--fg); font-weight: 700; }
+.prize__extras p em { font-style: normal; color: var(--gold); }
+.prize__side {
+  grid-column: 2 / 8; margin-top: 48px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px;
+  border-top: 1px solid var(--line); padding-top: 28px;
+}
 .prize__side div { min-width: 0; }
 .prize__side dt { font-weight: 700; font-size: 14px; letter-spacing: .14em; color: var(--gold); }
 .prize__side dd { margin: 8px 0 0; }
 .prize__side dd strong { font-family: var(--en); font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: .02em; }
 .prize__side dd strong span { font-family: var(--ja); font-size: .42em; margin-left: 6px; letter-spacing: .08em; }
 .prize__side dd p { margin-top: 6px; color: var(--sub); font-size: 13px; line-height: 1.7; }
+.guide__row dd .guide__note {
+  display: block; margin-top: 12px; color: var(--text);
+  font-size: 14px; font-weight: 400; line-height: 1.9;
+}
 .fv__badge {
   display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 12px;
 }
@@ -660,9 +692,12 @@ main {
   .step__date { font-size: 34px; }
 
   .prize .wrap { padding-bottom: 96px; }
-  .prize__main, .prize__side { grid-column: 1 / -1; margin-left: 20px; margin-right: 20px; }
-  .prize__ja { font-size: 16vw; letter-spacing: .08em; }
-  .prize__side { grid-template-columns: 1fr; gap: 28px; margin-top: 40px; }
+  .prize__ranks, .prize__extras, .prize__side { grid-column: 1 / -1; margin-left: 20px; margin-right: 20px; }
+  .prize__ranks { grid-template-columns: 1fr; }
+  .prize__rank { padding: 28px 0; }
+  .prize__rank + .prize__rank { border-left: 0; border-top: 1px solid var(--line); }
+  .prize__rank dd strong { font-size: 44px; }
+  .prize__side { grid-template-columns: 1fr; gap: 28px; margin-top: 36px; }
   .fv__badge { margin-bottom: 14px; }
   .fv__badge span { font-size: 11px; padding: 7px 11px; letter-spacing: .1em; }
 
@@ -743,7 +778,7 @@ main {
 </header>
 
 <div class="sp-menu" aria-hidden="true">
-  <a href="#prize">PRIZE<span>賞金あり・エントリー無料</span></a>
+  <a href="#prize">PRIZE<span>賞金・副賞・エントリー無料</span></a>
   <a href="#winner">WINNER<span>前回優勝者</span></a>
   <a href="#concept">CONCEPT<span>AVF5について</span></a>
   <a href="#guidelines">GUIDELINES<span>募集要項</span></a>
@@ -847,12 +882,27 @@ main {
   <section class="sec prize" id="prize">
     <div class="wrap">
       <div class="sec__head">
-        <span class="label fade">賞金・エントリー費</span>
+        <span class="label fade">賞金・副賞</span>
         <h2 class="h-en"><span class="mask"><span>Prize</span></span></h2>
       </div>
-      <p class="prize__main fade" aria-label="賞金あり">
-        <span class="prize__ja"><span class="mask"><span>賞金あり</span></span></span>
-      </p>
+      <dl class="prize__ranks fade" aria-label="賞金額">
+        <div class="prize__rank">
+          <dt>優勝</dt>
+          <dd><strong>5<span>万円</span></strong></dd>
+        </div>
+        <div class="prize__rank">
+          <dt>準優勝</dt>
+          <dd><strong>3<span>万円</span></strong></dd>
+        </div>
+        <div class="prize__rank">
+          <dt>3位</dt>
+          <dd><strong>2<span>万円</span></strong></dd>
+        </div>
+      </dl>
+      <div class="prize__extras fade">
+        <p><b>副賞</b>　プロカメラマンによるスタジオ撮影</p>
+        <p><em>特別賞</em>もあります</p>
+      </div>
       <dl class="prize__side fade">
         <div>
           <dt>エントリー費</dt>
@@ -915,7 +965,10 @@ main {
         </div>
         <div class="guide__row fade">
           <dt>テーマ<span>THEME</span></dt>
-          <dd><strong>未来につなげる私のValue</strong></dd>
+          <dd>
+            <strong>未来につなげる私のValue</strong>
+            <span class="guide__note">テーマに沿って自分のアスリートバリューを表現できているか、熱意が伝わるか、心を動かす力があるか——こうした点を中心に審査します。</span>
+          </dd>
         </div>
         <div class="guide__row fade">
           <dt>応募資格<span>ELIGIBILITY</span></dt>
@@ -1315,7 +1368,7 @@ main {
         </details>
         <details class="faq__item fade">
           <summary>ピッチでは、何を話せばいいですか？<i aria-hidden="true"></i></summary>
-          <p>完璧な原稿は不要です。<br>「自分はどんな競技をしてきたか」<br>「そこから何を学んだか」<br>「これからどう生かしたいか」を、<br>自分の言葉で話していただきます！</p>
+          <p>テーマは「未来につなげる私のValue」です。完璧な原稿は不要なので、<br>「自分はどんな競技をしてきたか」<br>「そこから何を学んだか」<br>「これからどう生かしたいか」を、<br>自分の言葉で話してください。<br>審査では、テーマに沿った表現・熱意・心を動かす力がポイントになります。</p>
         </details>
         <details class="faq__item fade">
           <summary>先着5名は、どう決まりますか？<i aria-hidden="true"></i></summary>
