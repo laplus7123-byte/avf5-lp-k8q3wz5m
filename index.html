@@ -456,14 +456,22 @@ main {
   display: grid; grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
 }
-.judges__list--staff { grid-template-columns: repeat(3, 1fr); }
+.judges__list--staff { grid-template-columns: repeat(4, 1fr); }
 .judge {
   padding: 28px 24px 36px; display: flex; flex-direction: column; gap: 18px;
   border-left: 1px solid var(--line); min-width: 0;
 }
-.judges__list .judge:nth-child(3n+1) { border-left: 0; }
+.judges__list > .judge:nth-child(3n+1) { border-left: 0; }
+.judges__list--staff > .judge { border-left: 1px solid var(--line); }
+.judges__list--staff > .judge:nth-child(4n+1) { border-left: 0; }
+.judges__list--staff .judge {
+  padding: 22px 16px 28px; gap: 12px;
+}
 .judge__photo {
   overflow: hidden; aspect-ratio: 1 / 1; background: #111;
+}
+.judges__list--staff .judge__photo {
+  width: 72%; max-width: 160px;
 }
 .judge__photo img {
   width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
@@ -480,6 +488,11 @@ main {
   display: block; margin-bottom: 6px;
   font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--gold);
 }
+.judges__list--staff .judge__role { font-size: 11px; letter-spacing: .1em; }
+.judges__list--staff .judge__name { font-size: 18px; letter-spacing: .06em; margin-top: 2px; }
+.judges__list--staff .judge__en { font-size: 12px; letter-spacing: .16em; }
+.judges__list--staff .judge__bio { margin-top: 6px; font-size: 12px; line-height: 1.75; }
+.judges__list--staff .judge__bio-label { font-size: 11px; margin-bottom: 4px; }
 .judge__link {
   display: inline-flex; align-items: center; gap: 10px; margin-top: 14px;
   font-family: var(--cond); font-size: 14px; letter-spacing: .16em;
@@ -712,13 +725,23 @@ main {
   .judges .wrap { padding-bottom: 64px; }
   .judges__lead { grid-column: 1 / -1; margin: -16px 20px 36px; }
   .judges__group { margin: 0 20px 56px; }
-  .judges__list,
-  .judges__list--staff { grid-template-columns: 1fr; }
+  .judges__list { grid-template-columns: 1fr; }
+  .judges__list--staff { grid-template-columns: repeat(2, 1fr); }
   .judge { border-left: 0; border-top: 1px solid var(--line); padding: 28px 0 32px; }
-  .judges__list .judge:first-child { border-top: 0; }
-  .judges__list .judge:nth-child(3n+1) { border-left: 0; }
+  .judges__list > .judge:first-child { border-top: 0; }
+  .judges__list > .judge:nth-child(3n+1) { border-left: 0; }
+  .judges__list--staff > .judge {
+    border-left: 0; border-top: 1px solid var(--line);
+    padding: 20px 10px 24px;
+  }
+  .judges__list--staff > .judge:nth-child(-n+2) { border-top: 0; }
+  .judges__list--staff > .judge:nth-child(2n) { border-left: 1px solid var(--line); }
+  .judges__list--staff .judge__photo { width: 100%; max-width: none; }
+  .judges__list--staff .judge__name { font-size: 16px; }
+  .judges__list--staff .judge__en { font-size: 11px; }
+  .judges__list--staff .judge__bio { font-size: 11px; line-height: 1.7; }
   .judge__name { font-size: 22px; }
-  .judge__photo { max-width: 280px; }
+  .judges__list:not(.judges__list--staff) .judge__photo { max-width: 280px; }
 
   .venue .wrap { padding-bottom: 96px; }
   .venue__name, .venue__addr { grid-column: 1 / -1; margin-left: 20px; margin-right: 20px; }
