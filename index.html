@@ -2,10 +2,30 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="アスリートバリューフォーラム5｜U-23大会 出場アスリート募集">
+<meta property="og:description" content="今回はU-23大会として、23歳以下のアスリートで開催。追加募集・先着5名・エントリー無料。">
+<meta property="og:url" content="https://asuyume-labo.sakura.ne.jp/avf5entry/">
+<meta property="og:image" content="https://asuyume-labo.sakura.ne.jp/avf5entry/assets/ogp-20261126-211412.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="アスユメLabo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asuyume-labo.sakura.ne.jp/avf5entry/assets/ogp-20261126-211412.png">
+<meta name="twitter:title" content="アスリートバリューフォーラム5｜U-23大会 出場アスリート募集">
+<meta name="twitter:description" content="今回はU-23大会として、23歳以下のアスリートで開催。追加募集・先着5名・エントリー無料。">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>ATHLETE VALUE FORUM 5 PITCH CONTEST 〜未来へのわだち〜 出場アスリート募集｜アスユメLabo.</title>
-<meta name="description" content="ATHLETE VALUE FORUM 5 追加募集。U-23（学生大会）・先着5名・エントリー無料。応募期間2026年12月1日〜12月13日。2027年2月20日 docomo R&D OPEN LAB ODAIBA開催。">
+<title>アスリートバリューフォーラム5｜U-23大会 出場アスリート募集</title>
+<meta name="description" content="ATHLETE VALUE FORUM 5 追加募集。U-23大会として23歳以下のアスリートで開催。先着5名・エントリー無料。応募期間2026年12月1日〜12月13日。本選2027年2月20日 docomo R&D OPEN LAB ODAIBA。">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<meta property="og:image:secure_url" content="https://asuyume-labo.sakura.ne.jp/avf5entry/assets/ogp-20261126-211412.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ATHLETE VALUE FORUM 5 PITCH CONTEST U-23大会">
+<meta property="og:updated_time" content="2026-11-26T21:14:36+09:00">
+<meta property="og:locale" content="ja_JP">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&family=Outfit:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -27,10 +47,20 @@ if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) d
   --ja: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--head) + 20px); }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--head) + 20px);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 .sec { scroll-margin-top: calc(var(--head) + 20px); }
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--ja);
@@ -73,7 +103,46 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .nav .nav__entry:hover { background: var(--gold); color: #000; }
 .menu-btn { display: none; }
 
-main { position: relative; padding-top: var(--head); }
+main {
+  position: relative;
+  padding-top: var(--head);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+/* 端末ごとの最大幅でレイアウトを固定（超ワイドで伸びすぎない／横スクロール防止） */
+.fv,
+.wrap {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+@media (max-width: 768px) {
+  .fv,
+  .wrap {
+    max-width: 100%;
+  }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .fv,
+  .wrap {
+    max-width: 1024px;
+  }
+}
+@media (min-width: 1025px) {
+  .fv,
+  .wrap {
+    max-width: 1440px;
+  }
+}
+.header,
+.entry,
+.footer {
+  width: 100%;
+  max-width: 100%;
+}
+
 
 /* ---------- grid helpers ---------- */
 .sec { position: relative; border-top: 1px solid var(--line); }
@@ -320,17 +389,18 @@ main { position: relative; padding-top: var(--head); }
 .amb .wrap { padding-bottom: 140px; }
 .amb__lead { grid-column: 2 / 8; margin: -24px 0 56px; color: var(--text); }
 .amb__list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.person { padding: 0 0 40px; }
+.person { padding: 0 0 40px; display: flex; flex-direction: column; height: 100%; }
 .person + .person { border-left: 1px solid var(--line); }
-.person__photo { overflow: hidden; aspect-ratio: 600 / 640; }
-.person__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; filter: grayscale(1) contrast(1.05); transform: scale(1.02); transition: filter .6s, transform 1.2s cubic-bezier(.19, 1, .22, 1); }
-.person:hover .person__photo img { filter: none; transform: scale(1.06); }
-.person__info { padding: 28px 28px 0; }
+/* PC: 素材比(600×732)に合わせた縦長枠。顔〜上半身がしっかり入る */
+.person__photo { overflow: hidden; aspect-ratio: 3 / 4; flex: 0 0 auto; }
+.person__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; filter: grayscale(1) contrast(1.05); transform: scale(1.02); transition: filter .6s, transform 1.2s cubic-bezier(.19, 1, .22, 1); }
+.person:hover .person__photo img { filter: none; transform: scale(1.05); }
+.person__info { padding: 28px 28px 0; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 .person__role { font-size: 13px; color: var(--gold); letter-spacing: .12em; font-weight: 500; }
 .person__name { font-size: 28px; font-weight: 700; line-height: 1.4; margin-top: 4px; letter-spacing: .1em; }
 .person__en { font-family: var(--cond); font-size: 15px; letter-spacing: .24em; color: var(--sub); }
-.person__career { list-style: none; margin: 20px 0 0; padding: 0; font-size: 13px; line-height: 1.85; color: var(--text); }
-.person details { margin-top: 22px; border-top: 1px solid var(--line); }
+.person__career { list-style: none; margin: 20px 0 0; padding: 0; font-size: 13px; line-height: 1.85; color: var(--text); flex: 1 1 auto; }
+.person details { margin-top: auto; border-top: 1px solid var(--line); padding-top: 0; }
 .person summary {
   list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
   padding: 16px 0 0; font-family: var(--cond); font-size: 15px; letter-spacing: .2em; color: var(--fg);
@@ -339,6 +409,59 @@ main { position: relative; padding-top: var(--head); }
 .person summary i { font-style: normal; font-size: 20px; line-height: 1; transition: transform .3s; }
 .person details[open] summary i { transform: rotate(45deg); }
 .person details p { margin-top: 14px; font-size: 14px; line-height: 2; color: var(--text); }
+
+/* ---------- JUDGES / STAFF ---------- */
+.judges .wrap { padding-bottom: 80px; }
+.judges__lead { grid-column: 2 / 10; margin: -24px 0 48px; color: var(--text); }
+.judges__group { grid-column: 1 / -1; margin-bottom: 72px; }
+.judges__group:last-child { margin-bottom: 0; }
+.judges__label {
+  display: block; margin: 0 0 20px; padding: 0 0 12px;
+  font-family: var(--cond); font-size: 18px; letter-spacing: .22em; color: var(--gold);
+  border-bottom: 1px solid var(--line);
+}
+.judges__list {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.judges__list--staff { grid-template-columns: repeat(3, 1fr); }
+.judge {
+  padding: 28px 24px 36px; display: flex; flex-direction: column; gap: 18px;
+  border-left: 1px solid var(--line); min-width: 0;
+}
+.judges__list .judge:nth-child(3n+1) { border-left: 0; }
+.judge__photo {
+  overflow: hidden; aspect-ratio: 1 / 1; background: #111;
+}
+.judge__photo img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+  filter: grayscale(1) contrast(1.05); transition: filter .5s;
+}
+.judge:hover .judge__photo img { filter: none; }
+.judge__role { font-size: 12px; color: var(--gold); letter-spacing: .12em; font-weight: 500; line-height: 1.6; }
+.judge__name { font-size: 24px; font-weight: 700; line-height: 1.35; letter-spacing: .08em; margin-top: 4px; }
+.judge__en { font-family: var(--cond); font-size: 14px; letter-spacing: .2em; color: var(--sub); margin-top: 2px; }
+.judge__bio {
+  margin-top: 8px; font-size: 13px; line-height: 1.9; color: var(--text);
+}
+.judge__bio-label {
+  display: block; margin-bottom: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--gold);
+}
+.judge__link {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 14px;
+  font-family: var(--cond); font-size: 14px; letter-spacing: .16em;
+  border-bottom: 1px solid var(--fg); line-height: 1.5; width: fit-content;
+  transition: color .2s, border-color .2s;
+}
+.judge__link:hover { color: var(--gold); border-color: var(--gold); }
+.judge__qr {
+  display: flex; align-items: center; gap: 14px; margin-top: 16px;
+}
+.judge__qr img {
+  width: 72px; height: 72px; flex: 0 0 auto; background: #fff; padding: 4px;
+}
+.judge__qr span { font-size: 12px; line-height: 1.7; color: var(--sub); }
 
 /* ---------- VENUE ---------- */
 .venue .wrap { padding-bottom: 140px; }
@@ -387,18 +510,22 @@ main { position: relative; padding-top: var(--head); }
 .contact-form label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .1em; margin-bottom: 8px; }
 .contact-form label span { margin-left: 8px; font-weight: 500; color: var(--sub); }
 .contact-form label em { margin-left: 8px; font-style: normal; color: var(--gold); font-weight: 700; }
-.contact-form input, .contact-form select, .contact-form textarea {
+.contact-form input:not([type="checkbox"]), .contact-form select, .contact-form textarea {
   width: 100%; appearance: none; border: 1px solid var(--line); border-radius: 0;
   background: #0a0a0a; color: var(--fg); font: inherit; letter-spacing: .04em;
   padding: 14px 16px; transition: border-color .2s;
 }
-.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+.contact-form input:not([type="checkbox"]):focus, .contact-form select:focus, .contact-form textarea:focus {
   outline: none; border-color: var(--gold);
 }
 .contact-form textarea { min-height: 140px; resize: vertical; line-height: 1.8; }
 .contact-form select { background-image: linear-gradient(45deg, transparent 50%, var(--sub) 50%), linear-gradient(135deg, var(--sub) 50%, transparent 50%); background-position: calc(100% - 18px) calc(50% - 2px), calc(100% - 12px) calc(50% - 2px); background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
-.contact-form__check { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.7; color: var(--text); font-weight: 500; letter-spacing: .04em; }
-.contact-form__check input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; accent-color: var(--gold); }
+.contact-form__check { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; line-height: 1.7; color: var(--text); font-weight: 500; letter-spacing: .04em; cursor: pointer; }
+.contact-form__check input {
+  width: 18px; height: 18px; margin: 3px 0 0; padding: 0; flex-shrink: 0;
+  appearance: auto; -webkit-appearance: checkbox; accent-color: var(--gold);
+  border: 0; background: transparent; cursor: pointer;
+}
 .contact-form__submit {
   justify-self: start; display: inline-flex; align-items: center; justify-content: space-between; gap: 24px;
   min-width: 240px; padding: 18px 24px; border: 0; background: var(--gold); color: #000; cursor: pointer;
@@ -469,11 +596,11 @@ main { position: relative; padding-top: var(--head); }
 
   .sec__head { padding: 88px 20px 40px; }
   /* 最長の AMBASSADORS（約7.6em）が左右20pxの余白の内側に収まる大きさ */
-  .h-en { font-size: min(12vw, calc((100vw - 40px) / 8)); }
-  .fv__phoenix { width: 120vw; right: -38vw; top: 4%; }
+  .h-en { font-size: min(12vw, calc((100% - 40px) / 8)); }
+  .fv__phoenix { width: 120%; max-width: none; right: -38%; top: 4%; }
   .is-loaded .fv__phoenix { opacity: .34; }
   .fv__athletes { display: none; }
-  .fv__athletes-sp { display: block; position: relative; z-index: 0; width: 100vw; max-width: none; margin: -4vw -20px 0; translate: 8% 0; }
+  .fv__athletes-sp { display: block; position: relative; z-index: 0; width: 100%; max-width: none; margin: -4vw 0 0; translate: 8% 0; }
   .fv__body { grid-column: 1 / -1; min-width: 0; align-self: start; padding: 48px 20px 40px; }
   .fv__eyebrow { font-size: 12px; letter-spacing: .22em; margin-bottom: 16px; }
   .fv__title { position: relative; z-index: 1; font-size: 12vw; }
@@ -496,7 +623,7 @@ main { position: relative; padding-top: var(--head); }
 
   .message .wrap { padding: 96px 20px 0; }
   .message__copy, .message__lead { grid-column: 1 / -1; }
-  .message__copy { font-size: min(8.2vw, calc((100vw - 40px) / 14.5)); }
+  .message__copy { font-size: min(8.2vw, calc((100% - 40px) / 14.5)); }
   .message__lead { margin-top: 36px; font-size: 15px; }
   .message .gallery { margin: 48px -20px 104px; }
 
@@ -543,8 +670,20 @@ main { position: relative; padding-top: var(--head); }
   .amb__lead { grid-column: 1 / -1; margin: -16px 20px 40px; }
   .amb__list { grid-template-columns: 1fr; }
   .person + .person { border-left: 0; border-top: 1px solid var(--line); }
+  .person__photo { aspect-ratio: 4 / 5; }
   .person__info { padding: 24px 20px 0; }
   .person details { margin-left: 0; }
+
+  .judges .wrap { padding-bottom: 64px; }
+  .judges__lead { grid-column: 1 / -1; margin: -16px 20px 36px; }
+  .judges__group { margin: 0 20px 56px; }
+  .judges__list,
+  .judges__list--staff { grid-template-columns: 1fr; }
+  .judge { border-left: 0; border-top: 1px solid var(--line); padding: 28px 0 32px; }
+  .judges__list .judge:first-child { border-top: 0; }
+  .judges__list .judge:nth-child(3n+1) { border-left: 0; }
+  .judge__name { font-size: 22px; }
+  .judge__photo { max-width: 280px; }
 
   .venue .wrap { padding-bottom: 96px; }
   .venue__name, .venue__addr { grid-column: 1 / -1; margin-left: 20px; margin-right: 20px; }
@@ -595,6 +734,7 @@ main { position: relative; padding-top: var(--head); }
     <a href="#guidelines">GUIDELINES</a>
     <a href="#schedule">SCHEDULE</a>
     <a href="#ambassadors">AMBASSADORS</a>
+    <a href="#judges">JUDGES</a>
     <a href="#venue">VENUE</a>
     <a href="#faq">Q&amp;A</a>
     <a class="nav__entry" href="#entry">出場エントリー</a>
@@ -609,6 +749,7 @@ main { position: relative; padding-top: var(--head); }
   <a href="#guidelines">GUIDELINES<span>募集要項</span></a>
   <a href="#schedule">SCHEDULE<span>スケジュール</span></a>
   <a href="#ambassadors">AMBASSADORS<span>アンバサダー</span></a>
+  <a href="#judges">JUDGES<span>審査員・運営</span></a>
   <a href="#venue">VENUE<span>会場</span></a>
   <a href="#faq">Q&amp;A<span>よくある質問・ご相談</span></a>
 </div>
@@ -631,7 +772,7 @@ main { position: relative; padding-top: var(--head); }
       <p class="fv__badge fade" aria-label="追加募集・U-23・エントリー無料">
         <span class="is-fill">追加募集 先着5名</span>
         <span>U-23 年齢制限</span>
-        <span>学生大会</span>
+        <span>U-23大会</span>
         <span>ENTRY FREE</span>
       </p>
       <h1 class="fv__title" aria-label="ATHLETE VALUE FORUM 5 PITCH CONTEST 〜未来へのわだち〜">
@@ -661,7 +802,7 @@ main { position: relative; padding-top: var(--head); }
         <a class="btn-entry js-entry-cta" href="#entry">
           <span>
             <b class="js-entry-cta-title">追加募集・先着5名</b>
-            <small>U-23（学生大会）／エントリー無料／2026.12.1（火）〜 12.13（日）23:59</small>
+            <small>U-23大会／エントリー無料／2026.12.1（火）〜 12.13（日）23:59</small>
             <small class="js-countdown" role="timer" aria-live="off">
               <span class="countdown__nums"><span data-cd-prefix>締切まであと </span><b data-unit="d">--</b>日 <b data-unit="h">--</b>:<b data-unit="m">--</b>:<b data-unit="s">--</b></span>
               <span class="countdown__end" hidden>申し込みは終了しました</span>
@@ -680,7 +821,7 @@ main { position: relative; padding-top: var(--head); }
         <span class="mask"><span>言葉にすることが、</span></span>
         <span class="mask"><span><em>キャリアの強みに。</em></span></span>
       </h2>
-      <p class="message__lead fade">今回は<strong style="color:var(--gold);font-weight:700">U-23（23歳以下）の学生大会</strong>として追加募集します。実績は問いません。<br>競技で積み上げた経験を自分の言葉で語り、これからの進路につなげるピッチコンテストです。</p>
+      <p class="message__lead fade">今回は、<strong style="color:var(--gold);font-weight:700">U-23大会</strong>として、23歳以下のアスリートで開催します！<br>競技で積み上げた経験を自分の言葉で語り、これからの進路につなげるピッチコンテストです。</p>
       <div class="gallery fade" aria-label="AVF4の写真">
         <ul class="gallery__track">
           <li class="gallery__slide"><img src="assets/avf4_01.jpg" alt="AVF4 表彰後の集合写真" width="1024" height="668" loading="lazy"></li>
@@ -719,7 +860,7 @@ main { position: relative; padding-top: var(--head); }
         </div>
         <div>
           <dt>追加募集</dt>
-          <dd><strong>5<span>名</span></strong><p>先着5名／U-23（学生大会）</p></dd>
+          <dd><strong>5<span>名</span></strong><p>先着5名／U-23大会</p></dd>
         </div>
       </dl>
     </div>
@@ -778,7 +919,7 @@ main { position: relative; padding-top: var(--head); }
         </div>
         <div class="guide__row fade">
           <dt>応募資格<span>ELIGIBILITY</span></dt>
-          <dd><strong><em>U-23（23歳以下）の現役アスリート</em>／学生大会</strong>今回の追加募集は年齢制限ありの学生大会です。競技歴・実績は問いません。引退後1年以内まで応募可能です。</dd>
+          <dd><strong><em>U-23（23歳以下）の現役アスリート</em></strong>今回はU-23大会として、23歳以下のアスリートで開催します。競技歴・実績は問いません。引退後1年以内まで応募可能です。</dd>
         </div>
         <div class="guide__row fade">
           <dt>追加募集<span>EXTRA</span></dt>
@@ -837,7 +978,7 @@ main { position: relative; padding-top: var(--head); }
           <div>
             <div class="step">
               <p class="step__date"><small>2026</small>12.1<span class="w">TUE</span></p>
-              <p class="step__txt"><b>追加募集 受付開始</b><span>先着5名・エントリー無料・U-23（学生大会）</span></p>
+              <p class="step__txt"><b>追加募集 受付開始</b><span>先着5名・エントリー無料・U-23大会</span></p>
             </div>
             <div class="step">
               <p class="step__date"><small>2026</small>12.13<span class="w">SUN</span></p>
@@ -883,7 +1024,7 @@ main { position: relative; padding-top: var(--head); }
             <h3 class="person__name">馬場 龍成</h3>
             <p class="person__en">RYUSEI BABA</p>
             <ul class="person__career">
-              <li>1996年、奈良県出身。EBISU K’s BOX所属。鋭いスピードと冷静な戦術眼を武器に、国内外での活躍を目指す。</li>
+              <li>1996年、奈良県出身。EBISU K’s BOX所属。<br>鋭いスピード<br>と冷静な戦術眼を武器に、国内外での活躍を目指す。</li>
               <li>アマチュア：71戦 45勝 2RSC 26敗</li>
               <li>プロ：8戦 4勝（1KO） 3敗 1分</li>
             </ul>
@@ -935,6 +1076,205 @@ main { position: relative; padding-top: var(--head); }
     </div>
   </section>
 
+  <!-- JUDGES / STAFF -->
+  <section class="sec judges" id="judges">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="label fade">審査員・運営</span>
+        <h2 class="h-en"><span class="mask"><span>Judges</span></span></h2>
+      </div>
+      <p class="judges__lead fade">本選の審査・運営を支える方々です。アスリートの挑戦を、多角的な視点で支えます。</p>
+
+      <div class="judges__group fade">
+        <span class="judges__label">JUDGES / ADVISORS</span>
+        <div class="judges__list">
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/yoshizawa.jpg" alt="吉澤和弘" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">株式会社NTTドコモ　相談役</p>
+              <h3 class="judge__name">吉澤 和弘</h3>
+              <p class="judge__en">KAZUHIRO YOSHIZAWA</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>1955年生まれ。1979年、日本電信電話公社に入社。移動体通信の黎明期から関連領域に関わる。1992年、NTTドコモ設立に伴い同社へ移籍し、経営企画部門の責任者、常務執行役員、代表取締役副社長などを歴任。2016年、代表取締役社長に就任し、通信キャリアの枠を超える事業変革を主導。2020年に社長職を退任。2021年より相談役として経営の助言・支援を行う。</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/noguchi.jpg" alt="野口雄志" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">野口しあわせ研究所　所長</p>
+              <h3 class="judge__name">野口 雄志</h3>
+              <p class="judge__en">TAKESHI NOGUCHI</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>大手物流企業を定年退職後は、コンサルティング会社を起業し、企業支援、人材育成、講演活動、執筆活動、ラジオパーソナリティなどで幅広く活躍中。2022年、次世代育成のため「野口しあわせ研究所」を設立し、「野口塾」を中心に社会貢献活動にも積極的に取り組んでいる。著書7冊、ラジオ番組2本、YouTubeチャンネル、note等で「楽しく生きる」秘訣を紹介している。</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/horiguchi.jpg" alt="堀口マモル" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">写真家</p>
+              <h3 class="judge__name">堀口 マモル</h3>
+              <p class="judge__en">MAMORU HORIGUCHI</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>アスリートが一瞬の動きに込めるエネルギーと、その一瞬を支える長年の努力を、写真に刻む。空手の清水希容、柔道のウルフ・アロン、パラ競泳の木村敬一、総合格闘技の伊澤星花など、競技の枠を越えて選手たちを撮影している。技を繰り出す瞬間の身体の美しさとパワー、静かに構えたときの眼差しを通して、一人ひとりの力強さと個性を写し出す。</p>
+                <p style="margin-top:12px">1978年に渡米し、1984年にニューヨークに拠点を設立。ニューヨークやパリを中心に約20年にわたりダンサーを撮影し、シリーズ「1/8の瞬間」を制作。世界各地で写真展を開催。そこで培った身体の動きと表情を捉える視点を、現在の「Top Athlete Project」へとつなげている。</p>
+                <a class="judge__link" href="https://mamoruh.com/works/c/sport/" target="_blank" rel="noopener">公式ホームページ
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" stroke="currentColor" stroke-width="1.3"/></svg>
+                </a>
+                <div class="judge__qr">
+                  <img src="assets/staff/horiguchi-qr.jpg" alt="堀口マモル公式サイトのQRコード" width="324" height="324" loading="lazy">
+                  <span>QRからも公式サイトへアクセスできます</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="judges__group fade">
+        <span class="judges__label">OPERATION STAFF</span>
+        <div class="judges__list judges__list--staff">
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/okayasu.jpg" alt="岡安一正" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">アスユメLabo.代表</p>
+              <h3 class="judge__name">岡安 一正</h3>
+              <p class="judge__en">KAZUMASA OKAYASU</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>元アルペンスキー選手。引退後はコーチに転向し、パラスキーチームを中心に多くのアスリートをサポートした実績を持つ。ソニーグループにて約25年間勤務したのち、独立。現在はアスユメLabo.代表としてアスリート支援活動に従事。</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/engi.jpg" alt="縁記和也" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">会社員</p>
+              <h3 class="judge__name">縁記 和也</h3>
+              <p class="judge__en">KAZUYA ENGI</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>野球経験者。大手日系企業人事部を経て、現在はコンサルティング会社に勤務。プライベートでは、日本の文化・歴史を学ぶイベントを開催する。教育・人材育成への関心も高く、アスリートの強みを活かしたキャリア開発支援のために邁進中。</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/nagai.jpg" alt="長井小百合" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">キャリアコンサルタント</p>
+              <h3 class="judge__name">長井 小百合</h3>
+              <p class="judge__en">SAYURI NAGAI</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>大学時代まで卓球選手として活躍。卒業後は一般企業勤務を経て、母校である日本体育大学に転職し、2000名を超えるアスリート学生のキャリア支援に携わる。現在はフリーランスのキャリアコンサルタントとして活動中。</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/morisaki.jpg" alt="森崎可南子" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">プロテニスプレーヤー</p>
+              <h3 class="judge__name">森崎 可南子</h3>
+              <p class="judge__en">KANAKO MORISAKI</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>現役アスリートとして活動中。その他、コミュニティ運営やイベント企画、コンテンツ作成・販売などをしています。</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/wakui.jpg" alt="涌井" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">会社員（金融業）</p>
+              <h3 class="judge__name">涌井</h3>
+              <p class="judge__en">WAKUI</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>元実業団ランナー。現在は、金融業の傍ら、自らの経験を活かし市民ランナーの方々の目標達成と楽しいランニングライフを実現するべく全力でサポートしてます。</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/kobayashi.jpg" alt="小林竜馬" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">映像制作</p>
+              <h3 class="judge__name">小林 竜馬</h3>
+              <p class="judge__en">RYOMA KOBAYASHI</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>元トライアスロン選手。現役時代は公務員とトライアスロン選手の二刀流で活動。引退後に映像制作会社を設立。現在はアスリートや企業のPVを中心に撮影や編集を手掛ける。</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/kuroyanagi.jpg" alt="黒柳由紀子" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">Yuki’s kitchen 代表</p>
+              <h3 class="judge__name">黒柳 由紀子</h3>
+              <p class="judge__en">YUKIKO KUROYANAGI</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>スポーツフードナビゲーター。サッカーなでしこジャパン所属選手他、プロ〜小学生まで16種以上の競技選手を食事面からサポート。未来のキャリアも見据えて逆算し、食で心身を整えるプログラムを提供。</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/shibata.jpg" alt="柴田梨恵子" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">SKY CRESIA 代表</p>
+              <h3 class="judge__name">柴田 梨恵子</h3>
+              <p class="judge__en">RIEKO SHIBATA</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>子育てからビジネスまで幅広く活動するメンタルトレーナー。プロテニス選手を中心に、ラグビー・野球・ラクロスなど多競技の選手を育成年代からサポート。</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/morimura.jpg" alt="森村希利奈" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">国家資格キャリアコンサルタント</p>
+              <h3 class="judge__name">森村 希利奈</h3>
+              <p class="judge__en">KIRINA MORIMURA</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>司会歴20年以上。司会業で培った共感力と表現力を活かし、誰もが自分らしい未来を描くための伴走者として広くライフキャリア支援に携わっている。</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/saito.jpg" alt="齊藤俊洋" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">合同会社NIHONSHUKAI 代表</p>
+              <h3 class="judge__name">齊藤 俊洋</h3>
+              <p class="judge__en">TOSHIHIRO SAITO</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>日本酒イベントを10年にわたり主催し、のべ1万人以上を集客。若手の人材育成にも長け、アスリートのセカンドキャリア向け研修講師の経験もあり。</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/gomi.jpg" alt="五味" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">プロパデルアスリート</p>
+              <h3 class="judge__name">五味</h3>
+              <p class="judge__en">GOMI</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>プロパデルアスリート。会社員×アスリート×普及の３足のわらじで長年活動。2024年に29歳で独立、プロアスリートとして海外転戦・各種イベント企画&amp;登壇・コーチング業を通し元気と活力を拡散中！</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- VENUE -->
   <section class="sec venue" id="venue">
     <div class="wrap">
@@ -967,7 +1307,7 @@ main { position: relative; padding-top: var(--head); }
         </details>
         <details class="faq__item fade">
           <summary>U-23の年齢は、いつの時点で見ますか？<i aria-hidden="true"></i></summary>
-          <p>本選開催日（2027年2月20日）時点で23歳以下の方が対象です。学生大会としての追加募集なので、まずは年齢だけご確認ください。不安な場合はお問い合わせください。</p>
+          <p>本選開催日（2027年2月20日）時点で23歳以下の方が対象です。U-23大会としての追加募集なので、まずは年齢だけご確認ください。不安な場合はお問い合わせください。</p>
         </details>
         <details class="faq__item fade">
           <summary>エントリーは本当に無料ですか？<i aria-hidden="true"></i></summary>
@@ -1069,7 +1409,7 @@ main { position: relative; padding-top: var(--head); }
         </div>
         <dl class="entry__meta">
           <div><dt>応募期間</dt><dd>2026年12月1日（火）〜 12月13日（日）23:59</dd></div>
-          <div><dt>追加募集</dt><dd>先着5名／U-23（学生大会）</dd></div>
+          <div><dt>追加募集</dt><dd>先着5名／U-23大会</dd></div>
           <div><dt>エントリー費</dt><dd>無料</dd></div>
         </dl>
         <p class="entry__note js-entry-note">ご相談・お問い合わせは、受付期間外もお受けしています。</p>
