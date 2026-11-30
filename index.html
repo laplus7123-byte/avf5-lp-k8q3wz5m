@@ -731,10 +731,37 @@ main {
 
   .prize .wrap { padding-bottom: 96px; }
   .prize__ranks, .prize__extras, .prize__side { grid-column: 1 / -1; margin-left: 20px; margin-right: 20px; }
-  .prize__ranks { grid-template-columns: 1fr; }
-  .prize__rank { padding: 28px 0; }
+  .prize__ranks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .prize__rank {
+    padding: 24px 0 28px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
   .prize__rank + .prize__rank { border-left: 0; border-top: 1px solid var(--line); }
-  .prize__rank dd strong { font-size: 44px; }
+  .prize__rank:first-child {
+    grid-column: 1 / -1;
+    padding: 28px 0 32px;
+    border-top: 0;
+  }
+  .prize__rank:first-child dd strong { font-size: min(18vw, 72px); }
+  .prize__rank:nth-child(2) {
+    padding-right: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .prize__rank:nth-child(3) {
+    padding-left: 14px;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .prize__rank:nth-child(2) dd strong,
+  .prize__rank:nth-child(3) dd strong { font-size: 36px; }
+  .prize__extras {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
   .prize__side { grid-template-columns: 1fr; gap: 28px; margin-top: 36px; }
   .fv__badge { margin-bottom: 14px; }
   .fv__badge span { font-size: 11px; padding: 7px 11px; letter-spacing: .1em; }
