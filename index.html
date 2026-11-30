@@ -938,7 +938,7 @@ main {
         <span class="label fade">賞金・副賞</span>
         <h2 class="h-en"><span class="mask"><span>Prize</span></span></h2>
       </div>
-      <dl class="prize__ranks fade" aria-label="賞金額">
+      <dl class="prize__ranks" aria-label="賞金額">
         <div class="prize__rank">
           <dt>優勝</dt>
           <dd><strong>5<span>万円</span></strong></dd>
@@ -1573,7 +1573,7 @@ main {
       io.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.sec .mask, .sec .fade, .entry .mask').forEach(el => io.observe(el));
+  document.querySelectorAll('.sec .mask, .sec .fade, .sec .prize__ranks, .entry .mask').forEach(el => io.observe(el));
 
   const btn = document.querySelector('.menu-btn');
   const menu = document.querySelector('.sp-menu');
