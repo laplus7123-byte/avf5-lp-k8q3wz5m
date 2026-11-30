@@ -620,8 +620,19 @@ main {
 .countdown--entry .countdown__nums b { font-size: clamp(56px, 7.4vw, 104px); }
 .countdown--entry .countdown__nums small { font-size: 15px; margin-left: 8px; transition: color .4s; }
 .entry__inner { grid-column: 2 / -2; }
-.entry__big { display: flex; align-items: center; justify-content: space-between; font-family: var(--en); font-weight: 800; font-size: clamp(80px, 17vw, 250px); line-height: .82; letter-spacing: -.02em; }
-.entry__big svg { width: .42em; height: .42em; transition: transform .4s; }
+.entry__big {
+  display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 2vw, 28px);
+  font-family: var(--en); font-weight: 800; font-size: clamp(80px, 17vw, 250px);
+  line-height: .82; letter-spacing: -.02em; min-width: 0;
+}
+.entry__big .mask { flex: 1 1 auto; min-width: 0; }
+.entry__big .mask > span { max-width: 100%; }
+.entry__big svg { width: .42em; height: .42em; flex: 0 0 auto; transition: transform .4s; }
+.entry__link.is-before .entry__big,
+.entry__link.is-closed .entry__big {
+  font-size: clamp(52px, 11.5vw, 180px);
+  letter-spacing: -.03em;
+}
 .entry__link:hover .entry__big svg { transform: translateX(14px); }
 .entry__meta { margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 12px 56px; color: var(--text); transition: color .4s; }
 .entry__meta div { display: flex; align-items: baseline; gap: 16px; }
@@ -828,9 +839,14 @@ main {
   .contact-form__submit { width: 100%; min-width: 0; }
 
   .entry__link { padding: 80px 20px 72px; }
-  .entry__inner { grid-column: 1 / -1; }
-  .entry__big { font-size: 19vw; gap: 16px; }
+  .entry__inner { grid-column: 1 / -1; min-width: 0; }
+  .entry__big { font-size: 19vw; gap: 12px; }
   .entry__big svg { width: .36em; height: .36em; flex-shrink: 0; }
+  .entry__link.is-before .entry__big,
+  .entry__link.is-closed .entry__big {
+    font-size: min(12.5vw, 58px);
+    letter-spacing: -.04em;
+  }
   .countdown--entry { margin-top: 32px; padding-top: 24px; }
   .countdown--entry .countdown__nums { gap: min(12px, 2.6vw); }
   .countdown--entry .countdown__nums b { font-size: min(38px, 10vw); }
