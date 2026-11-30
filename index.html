@@ -370,6 +370,19 @@ main {
 }
 .prize__rank {
   padding: 36px 28px 40px; min-width: 0;
+  opacity: 0;
+  transform: scale(.55) translateY(28px);
+}
+.prize__ranks.is-in .prize__rank {
+  animation: prize-dan .55s cubic-bezier(.2, 1.4, .35, 1) both;
+}
+.prize__ranks.is-in .prize__rank:nth-child(1) { animation-delay: .05s; }
+.prize__ranks.is-in .prize__rank:nth-child(2) { animation-delay: .32s; }
+.prize__ranks.is-in .prize__rank:nth-child(3) { animation-delay: .59s; }
+@keyframes prize-dan {
+  0% { opacity: 0; transform: scale(.55) translateY(28px); }
+  55% { opacity: 1; transform: scale(1.08) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 .prize__rank + .prize__rank { border-left: 1px solid var(--line); }
 .prize__rank dt {
@@ -377,8 +390,20 @@ main {
 }
 .prize__rank dd { margin: 12px 0 0; }
 .prize__rank dd strong {
+  display: inline-block;
   font-family: var(--en); font-weight: 700;
   font-size: clamp(40px, 5.2vw, 64px); line-height: 1; letter-spacing: .02em;
+}
+.prize__ranks.is-in .prize__rank dd strong {
+  animation: prize-dan-num .45s cubic-bezier(.2, 1.55, .35, 1) both;
+}
+.prize__ranks.is-in .prize__rank:nth-child(1) dd strong { animation-delay: .12s; }
+.prize__ranks.is-in .prize__rank:nth-child(2) dd strong { animation-delay: .39s; }
+.prize__ranks.is-in .prize__rank:nth-child(3) dd strong { animation-delay: .66s; }
+@keyframes prize-dan-num {
+  0% { transform: scale(.4); opacity: .2; }
+  60% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
 .prize__rank dd strong span {
   font-family: var(--ja); font-size: .38em; margin-left: 6px; letter-spacing: .08em;
@@ -778,6 +803,11 @@ main {
   .fv.is-impact { animation: none; }
   .is-loaded .fv__phoenix { opacity: .42 !important; }
   .gallery__track { animation-duration: 180s !important; }
+  .prize__rank,
+  .prize__ranks.is-in .prize__rank,
+  .prize__ranks.is-in .prize__rank dd strong {
+    opacity: 1 !important; transform: none !important; animation: none !important;
+  }
 }
 </style>
 </head>
