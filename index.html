@@ -32,6 +32,26 @@
 <script>
 if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro');
 </script>
+<!-- Google Analytics 4（本番ドメインのみ。STUDIO本サイトと同じ測定ID） -->
+<script>
+(() => {
+  const host = location.hostname;
+  const live = host === 'asuyume-labo.sakura.ne.jp'
+    || host === 'asuyume-labo.com'
+    || host === 'www.asuyume-labo.com';
+  if (!live) return;
+  const GA_ID = 'G-CE76MT60XK';
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', GA_ID, { send_page_view: true });
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(s);
+})();
+</script>
 <style>
 :root {
   --bg: #000;
@@ -1791,6 +1811,16 @@ main {
     },
     privacyValue: 'ご記入いただいた情報は、本コンテストのご相談対応・ご連絡にのみ使用することに同意します',
   };
+  const track = (name, params) => {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, params || {});
+  };
+  if (entryLink) {
+    entryLink.addEventListener('click', () => {
+      track('entry_click', { event_category: 'avf5', link_url: ENTRY_URL });
+    });
+  }
+
   const contactForm = document.getElementById('contact-form');
   const contactMsg = document.getElementById('contact-form-msg');
   const showContactMsg = (text, isError) => {
@@ -1828,6 +1858,7 @@ main {
       });
       contactForm.reset();
       showContactMsg('送信しました。内容を確認のうえ、事務局よりご連絡します。');
+      track('contact_submit', { event_category: 'avf5' });
     } catch (err) {
       showContactMsg('送信に失敗しました。時間をおいて再度お試しください。', true);
     } finally {
