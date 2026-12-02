@@ -550,6 +550,43 @@ main {
 }
 .judge__qr span { font-size: 12px; line-height: 1.7; color: var(--sub); }
 
+/* ---------- SPONSORS ---------- */
+.sponsors .wrap { padding-bottom: 140px; }
+.sponsors__rank {
+  grid-column: 1 / -1;
+  margin: 8px 0 28px;
+  text-align: center;
+  font-family: var(--en);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 44px);
+  letter-spacing: .08em;
+  line-height: 1.1;
+}
+.sponsors__row {
+  grid-column: 2 / -2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 20px;
+  margin-bottom: 72px;
+}
+.sponsors__row:last-child { margin-bottom: 0; }
+.sponsors__row a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  padding: 18px 24px;
+}
+.sponsors__row--gold .sponsors__item { width: min(420px, 100%); }
+.sponsors__row--partners {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.sponsors__row--partners .sponsors__item { width: 100%; }
+.sponsors__row .sponsors__item { display: flex; flex-direction: column; align-items: stretch; gap: 10px; background: none; padding: 0; }
+.sponsors__item img { width: 100%; height: 132px; object-fit: contain; background: #fff; padding: 18px 24px; box-sizing: border-box; }
+.sponsors__row--gold .sponsors__item img { height: 168px; }
 /* ---------- VENUE ---------- */
 .venue .wrap { padding-bottom: 140px; }
 .venue__name { grid-column: 2 / 8; font-family: var(--en); font-weight: 700; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.15; }
@@ -842,6 +879,13 @@ main {
   .judge__name { font-size: 22px; }
   .judges__list:not(.judges__list--staff) .judge__photo { max-width: 280px; }
 
+  .sponsors .wrap { padding-bottom: 96px; }
+  .sponsors__rank { margin-top: 0; }
+  .sponsors__row { grid-column: 1 / -1; margin-left: 20px; margin-right: 20px; margin-bottom: 48px; }
+  .sponsors__row--partners { grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+  .sponsors__item img { height: 92px; padding: 12px 10px; }
+  .sponsors__row--gold .sponsors__item img { height: 120px; }
+  .sponsors__row--gold .sponsors__item { width: 100%; }
   .venue .wrap { padding-bottom: 96px; }
   .venue__name, .venue__addr { grid-column: 1 / -1; margin-left: 20px; margin-right: 20px; }
   .venue__addr { margin-top: 24px; }
@@ -902,6 +946,7 @@ main {
     <a href="#schedule">SCHEDULE</a>
     <a href="#ambassadors">AMBASSADORS</a>
     <a href="#judges">JUDGES</a>
+    <a href="#sponsors">SPONSORS</a>
     <a href="#venue">VENUE</a>
     <a href="#faq">Q&amp;A</a>
     <a class="nav__entry" href="#entry">出場エントリー</a>
@@ -917,6 +962,7 @@ main {
   <a href="#schedule">SCHEDULE<span>スケジュール</span></a>
   <a href="#ambassadors">AMBASSADORS<span>アンバサダー</span></a>
   <a href="#judges">JUDGES<span>審査員・運営</span></a>
+  <a href="#sponsors">SPONSORS<span>スポンサー</span></a>
   <a href="#venue">VENUE<span>会場</span></a>
   <a href="#faq">Q&amp;A<span>よくある質問・ご相談</span></a>
 </div>
@@ -1456,6 +1502,34 @@ main {
             </div>
           </article>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPONSORS -->
+  <section class="sec sponsors" id="sponsors">
+    <div class="wrap">
+      <div class="sec__head">
+        <span class="label fade">スポンサー</span>
+        <h2 class="h-en"><span class="mask"><span>Sponsors</span></span></h2>
+      </div>
+      <h3 class="sponsors__rank fade">GOLD PARTNERS</h3>
+      <div class="sponsors__row sponsors__row--gold fade">
+        <a class="sponsors__item" href="http://www.glitconsulting.com/" target="_blank" rel="noopener">
+          <img src="assets/sponsors/noguchi.webp" alt="野口しあわせ研究所" width="886" height="591">
+        </a>
+      </div>
+      <h3 class="sponsors__rank fade">PARTNERS</h3>
+      <div class="sponsors__row sponsors__row--partners fade">
+        <a class="sponsors__item" href="https://platinumfish.jp/shoplist/kappo/" target="_blank" rel="noopener">
+          <img src="assets/sponsors/platina.webp" alt="PLATINUM FISH KAPPO" width="341" height="440">
+        </a>
+        <a class="sponsors__item" href="https://www.jsbc-hr.jp/" target="_blank" rel="noopener">
+          <img src="assets/sponsors/jsbc.webp" alt="JSBC" width="600" height="600">
+        </a>
+        <a class="sponsors__item" href="https://laplusgroup.com/" target="_blank" rel="noopener">
+          <img src="assets/sponsors/laplus.png" alt="La plus" width="581" height="152">
+        </a>
       </div>
     </div>
   </section>
