@@ -240,9 +240,9 @@ main {
 .fv__num > span { transform: scale(2.2); opacity: 0; transition: transform .42s cubic-bezier(.7, 0, .84, 0) .28s, opacity .15s linear .28s; }
 .fv__num.is-in > span { transform: none; opacity: 1; }
 .fv__row { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; }
-.fv__brand { width: min(27vw, 36svh, 420px); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.fv__brand { width: min(27vw, 36svh, 420px); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .fv__logo { width: 100%; }
-.fv__support { width: 76%; }
+.fv__support { width: 76%; display: block; }
 .fv__sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
 .countdown__label { font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--gold); line-height: 1.4; }
 .countdown__label span { margin-left: 10px; font-weight: 500; color: var(--text); }
@@ -1004,7 +1004,7 @@ main {
         </div>
         <div class="fv__brand fade">
           <img class="fv__logo" src="assets/logo_en.png" alt="ASUYUME LABO." width="1004" height="109">
-          <img class="fv__support" src="assets/supported_docomo.png" alt="supported by NTT docomo" width="435" height="53">
+          <img class="fv__support" src="assets/supported_docomo.png?v=3" alt="supported by NTT docomo" width="633" height="93">
         </div>
       </div>
     </div>
@@ -1336,7 +1336,7 @@ main {
             <div>
               <p class="judge__role">野口しあわせ研究所　所長</p>
               <h3 class="judge__name">野口 雄志</h3>
-              <p class="judge__en">TAKESHI NOGUCHI</p>
+              <p class="judge__en">YUSHI NOGUCHI</p>
               <div class="judge__bio">
                 <span class="judge__bio-label">略歴</span>
                 <p>大手物流企業を定年退職後は、コンサルティング会社を起業し、企業支援、人材育成、講演活動、執筆活動、ラジオパーソナリティなどで幅広く活躍中。2022年、次世代育成のため「野口しあわせ研究所」を設立し、「野口塾」を中心に社会貢献活動にも積極的に取り組んでいる。著書7冊、ラジオ番組2本、YouTubeチャンネル、note等で「楽しく生きる」秘訣を紹介している。</p>
@@ -1456,24 +1456,12 @@ main {
           <article class="judge">
             <div class="judge__photo"><img src="assets/staff/shibata.jpg" alt="柴田梨恵子" width="800" height="800" loading="lazy"></div>
             <div>
-              <p class="judge__role">SKY CRESIA 代表</p>
+              <p class="judge__role">一般社団法人グロースコーチング協会 代表理事</p>
               <h3 class="judge__name">柴田 梨恵子</h3>
               <p class="judge__en">RIEKO SHIBATA</p>
               <div class="judge__bio">
                 <span class="judge__bio-label">略歴</span>
                 <p>子育てからビジネスまで幅広く活動するメンタルトレーナー。プロテニス選手を中心に、ラグビー・野球・ラクロスなど多競技の選手を育成年代からサポート。</p>
-              </div>
-            </div>
-          </article>
-          <article class="judge">
-            <div class="judge__photo"><img src="assets/staff/morimura.jpg" alt="森村希利奈" width="800" height="800" loading="lazy"></div>
-            <div>
-              <p class="judge__role">国家資格キャリアコンサルタント</p>
-              <h3 class="judge__name">森村 希利奈</h3>
-              <p class="judge__en">KIRINA MORIMURA</p>
-              <div class="judge__bio">
-                <span class="judge__bio-label">略歴</span>
-                <p>司会歴20年以上。司会業で培った共感力と表現力を活かし、誰もが自分らしい未来を描くための伴走者として広くライフキャリア支援に携わっている。</p>
               </div>
             </div>
           </article>
@@ -1498,6 +1486,18 @@ main {
               <div class="judge__bio">
                 <span class="judge__bio-label">略歴</span>
                 <p>プロパデルアスリート。会社員×アスリート×普及の３足のわらじで長年活動。2024年に29歳で独立、プロアスリートとして海外転戦・各種イベント企画&amp;登壇・コーチング業を通し元気と活力を拡散中！</p>
+              </div>
+            </div>
+          </article>
+          <article class="judge">
+            <div class="judge__photo"><img src="assets/staff/morimura.jpg" alt="森村希利奈" width="800" height="800" loading="lazy"></div>
+            <div>
+              <p class="judge__role">司会・キャリアコンサルタント</p>
+              <h3 class="judge__name">森村 希利奈</h3>
+              <p class="judge__en">KIRINA MORIMURA</p>
+              <div class="judge__bio">
+                <span class="judge__bio-label">略歴</span>
+                <p>司会歴20年以上。司会業で培った共感力と表現力を活かし、誰もが自分らしい未来を描くための伴走者として広くライフキャリア支援に携わっている。</p>
               </div>
             </div>
           </article>
@@ -1680,7 +1680,7 @@ main {
     <div class="wrap">
       <div class="footer__logo">
         <img src="assets/logo.png" alt="アスユメLabo." width="708" height="90" loading="lazy">
-        <img class="footer__support" src="assets/supported_docomo.png" alt="supported by NTT docomo" width="435" height="53" loading="lazy">
+        <img class="footer__support" src="assets/supported_docomo.png?v=3" alt="supported by NTT docomo" width="633" height="93" loading="lazy">
       </div>
       <div class="footer__links">
         <a href="https://asuyume-labo.com/">アスユメLabo. トップ</a>
